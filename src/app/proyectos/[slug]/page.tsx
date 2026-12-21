@@ -14,6 +14,7 @@ import {
   MessageCircle,
   CheckCircle2,
   Calendar,
+  Smartphone,
 } from "lucide-react";
 
 import { reveal } from "@/components/motion/reveal";
@@ -157,6 +158,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 >
                   Consultar por WhatsApp
                 </Button>
+                {project.playStoreUrl && (
+                  <Button
+                    href={project.playStoreUrl}
+                    external
+                    variant="secondary"
+                    size="md"
+                    icon={<Smartphone className="w-4 h-4" />}
+                  >
+                    Descargar en Google Play
+                  </Button>
+                )}
               </div>
             </div>
 

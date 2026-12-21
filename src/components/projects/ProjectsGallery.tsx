@@ -22,6 +22,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({ projects }) =>
     "Gestión Deportiva",
     "Gestión Documental",
     "Logística",
+    "Aplicación móvil",
   ];
 
   const filteredProjects =

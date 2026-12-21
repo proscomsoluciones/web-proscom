@@ -60,6 +60,26 @@ export const homeSteps = [
 
 export const homeStories = [
   {
+    slug: "app-afc-catemu",
+    icon: "Smartphone",
+    sector: "App deportiva",
+    title: "El fútbol de la comuna en el bolsillo de cada hincha",
+    before: "Tablas y resultados circulaban como fotos de planillas y mensajes reenviados, y la información llegaba tarde o con errores.",
+    after: "Hinchas, jugadores y dirigentes ven tablas, partidos y noticias en la app oficial, actualizada al instante desde el sistema de la asociación.",
+    highlights: ["Tablas y resultados al día", "Programación de cada fecha", "Disponible en Google Play"],
+    image: "/images/projects/app-afc-catemu.jpg",
+  },
+  {
+    slug: "app-quebuendato",
+    icon: "Smartphone",
+    sector: "App de comercio local",
+    title: "El dato que buscas en tu comuna, a un toque de WhatsApp",
+    before: "Encontrar un técnico o un negocio de confianza dependía de preguntar en grupos y redes sociales.",
+    after: "Los vecinos buscan por comuna y categoría, ven ofertas y escriben directo al negocio por WhatsApp desde la app.",
+    highlights: ["Negocios por comuna y categoría", "Contacto directo por WhatsApp", "Disponible en Google Play"],
+    image: "/images/projects/app-quebuendato.jpg",
+  },
+  {
     slug: "san-jose-de-los-andes",
     icon: "Globe",
     sector: "Página web",

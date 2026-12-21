@@ -2,6 +2,70 @@ import { Project } from "@/types";
 
 export const projectsData: Project[] = [
   {
+    id: "app-afc-catemu",
+    slug: "app-afc-catemu",
+    name: "App AFC Catemu",
+    category: "Aplicación móvil",
+    clientOrSector: "Asociación de Fútbol de Catemu",
+    isClientProject: true,
+    shortDescription:
+      "La app oficial de la Asociación de Fútbol de Catemu: tablas, partidos, resultados y noticias del fútbol amateur de la comuna en el celular.",
+    detailedDescription:
+      "AFC Catemu lleva al teléfono toda la información del campeonato: tablas de posiciones por serie y grupo, programación y resultados de cada fecha, clubes, selecciones, campeones históricos y noticias de la asociación. Se alimenta del mismo sistema con que la directiva administra los campeonatos, así que lo que se carga en el panel aparece al instante en la app.",
+    problem:
+      "Los hinchas, jugadores y dirigentes dependían de fotos de planillas y mensajes reenviados para saber resultados, tablas y horarios, y la información llegaba tarde o con errores.",
+    solution:
+      "Creamos una app gratuita, sin anuncios y sin necesidad de registrarse, conectada en tiempo real con el sistema de la asociación y publicada en Google Play.",
+    features: [
+      "Tabla general y tablas de cada serie, de Tercera Infantil a Primera Adulta.",
+      "Programación de cada fecha y resultados por campeonato, serie y grupo.",
+      "Clubes afiliados con escudo, historia y estadio, y las selecciones de Catemu.",
+      "Campeones de cada temporada y serie.",
+      "Noticias y comunicados de la asociación, con avisos en el celular.",
+    ],
+    technologies: ["React Native / Expo", "Laravel", "MySQL", "Notificaciones push"],
+    image: "/images/projects/app-afc-catemu.jpg",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=cl.asociaciondefutbolcatemu.app",
+    status: "En producción y soporte",
+    isAuthorized: true,
+    isFeatured: true,
+    metaTitle: "App AFC Catemu | Aplicación móvil deportiva - Proscom",
+    metaDescription:
+      "Caso de éxito: app oficial de la Asociación de Fútbol de Catemu con tablas, resultados, programación y noticias. Disponible en Google Play.",
+  },
+  {
+    id: "app-quebuendato",
+    slug: "app-quebuendato",
+    name: "App QueBuenDato",
+    category: "Aplicación móvil",
+    clientOrSector: "Comercio y servicios locales del Valle del Aconcagua",
+    isClientProject: false,
+    shortDescription:
+      "Directorio gratuito de negocios y servicios locales del Valle del Aconcagua, con contacto directo por WhatsApp.",
+    detailedDescription:
+      "QueBuenDato reúne en una app los negocios y servicios de Catemu, Llay-Llay, San Felipe, Los Andes y otras comunas del valle. Los vecinos buscan lo que necesitan, ven ofertas vigentes y escriben al negocio por WhatsApp con un toque; los negocios se publican gratis para aparecer ante su comuna.",
+    problem:
+      "Encontrar un gásfiter, una pizzería o un técnico de confianza dependía de preguntar en grupos y redes sociales, y los pequeños negocios locales no tenían dónde darse a conocer.",
+    solution:
+      "Desarrollamos una app y una web conectadas a un mismo panel, donde cada negocio tiene su ficha con ubicación, redes y WhatsApp, y los vecinos pueden buscar por comuna y categoría.",
+    features: [
+      "Búsqueda por nombre o por lo que se necesita, con filtro por comuna y categoría.",
+      "Top 5 de la semana con los negocios más consultados.",
+      "Contacto directo por WhatsApp, ubicación en el mapa y redes sociales.",
+      "Ofertas vigentes de los negocios locales en un solo lugar.",
+      "Favoritos guardados en el teléfono y teléfonos de emergencia por comuna.",
+    ],
+    technologies: ["React Native / Expo", "Next.js", "Laravel", "MySQL"],
+    image: "/images/projects/app-quebuendato.jpg",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=cl.quebuendato.app",
+    status: "En producción y soporte",
+    isAuthorized: true,
+    isFeatured: true,
+    metaTitle: "App QueBuenDato | Directorio de negocios locales - Proscom",
+    metaDescription:
+      "Caso de éxito: app QueBuenDato, directorio de negocios y servicios del Valle del Aconcagua con contacto por WhatsApp. Disponible en Google Play.",
+  },
+  {
     id: "wow-gas",
     slug: "wow-gas",
     name: "WOW Gas · Gestión de Distribución",

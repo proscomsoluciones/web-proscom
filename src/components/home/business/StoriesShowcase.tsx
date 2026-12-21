@@ -16,10 +16,11 @@ import {
   GraduationCap,
   FileSignature,
   Globe,
+  Smartphone,
   type LucideIcon,
 } from "lucide-react";
 
-const SECTOR_ICONS: Record<string, LucideIcon> = { Flame, Trophy, GraduationCap, FileSignature, Globe };
+const SECTOR_ICONS: Record<string, LucideIcon> = { Flame, Trophy, GraduationCap, FileSignature, Globe, Smartphone };
 
 /** Vitrina de casos reales: el visitante elige un rubro y ve el antes y el después */
 export const StoriesShowcase: React.FC = () => {

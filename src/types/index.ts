@@ -41,7 +41,7 @@ export interface Project {
   id: string;
   slug: string;
   name: string;
-  category: "Sistema a medida" | "Sistemas de Gestión" | "Desarrollo web" | "Punto de Venta" | "Gestión Deportiva" | "Gestión Documental" | "Logística";
+  category: "Sistema a medida" | "Sistemas de Gestión" | "Desarrollo web" | "Punto de Venta" | "Gestión Deportiva" | "Gestión Documental" | "Logística" | "Aplicación móvil";
   clientOrSector: string;
   isClientProject: boolean;
   shortDescription: string;
@@ -52,6 +52,8 @@ export interface Project {
   technologies: string[];
   image: string;
   publicUrl?: string;
+  /** Enlace a la ficha de la app en Google Play */
+  playStoreUrl?: string;
   status: "Completado" | "En producción y soporte" | "En desarrollo";
   isAuthorized: boolean;
   isFeatured: boolean;
