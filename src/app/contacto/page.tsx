@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { getSite } from "@/lib/content";
 import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/Badge";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -15,18 +16,22 @@ import {
 import { reveal } from "@/components/motion/reveal";
 import { PageHeroFx } from "@/components/motion/PageHeroFx";
 import { SplitWords } from "@/components/motion/SplitWords";
-export const metadata: Metadata = {
-  title: "Contacto | Proscom: hablemos de tu negocio",
-  description:
-    "Cuéntanos qué necesita tu negocio: página web, ventas online, cobros o un sistema para ordenar ventas y stock. WhatsApp comercial: +56 9 7561 0245.",
-  alternates: {
-    canonical: `${siteConfig.url}/contacto`,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: "Contacto: hablemos de tu negocio",
+    description:
+      `Cuéntanos qué necesita tu negocio: página web, ventas online, cobros o un sistema para ordenar ventas y stock. WhatsApp comercial: ${site.phone}.`,
+    alternates: {
+      canonical: `${siteConfig.url}/contacto`,
+    },
+  };
+}
 
-export default function ContactPage() {
-  const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
-    siteConfig.contact.whatsappDefaultMessage
+export default async function ContactPage() {
+  const site = await getSite();
+  const whatsappUrl = `${site.whatsappUrl}?text=${encodeURIComponent(
+    site.whatsappMessage
   )}`;
 
   return (
@@ -88,7 +93,7 @@ export default function ContactPage() {
                       </span>
                     </div>
                     <p className="text-sm font-bold text-slate-800 mt-0.5">
-                      {siteConfig.contact.phone}
+                      {site.phone}
                     </p>
                     <p className="text-xs text-slate-600 mt-1">
                       Ideal para consultas ágiles y coordinar reuniones.
@@ -98,7 +103,7 @@ export default function ContactPage() {
 
                 {/* Email Card */}
                 <a
-                  href={`mailto:${siteConfig.contact.email}`}
+                  href={`mailto:${site.email}`}
                   className="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100/70 transition-all duration-200 flex items-start gap-4 group block"
                 >
                   <div className="w-12 h-12 rounded-xl bg-[#1479D4] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#1479D4]/20">
@@ -109,7 +114,7 @@ export default function ContactPage() {
                       Correo Electrónico
                     </h3>
                     <p className="text-sm font-bold text-slate-800 mt-0.5">
-                      {siteConfig.contact.email}
+                      {site.email}
                     </p>
                     <p className="text-xs text-slate-600 mt-1">
                       Para enviar documentos, cotizaciones o licitaciones.
@@ -123,7 +128,7 @@ export default function ContactPage() {
                     <MapPin className="w-4 h-4 text-[#1479D4] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-[#071A35]">Ubicación Base:</p>
-                      <p>{siteConfig.location.full}</p>
+                      <p>{site.fullAddress}</p>
                     </div>
                   </div>
 
@@ -131,7 +136,7 @@ export default function ContactPage() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-[#071A35]">Cobertura Comercial:</p>
-                      <p>{siteConfig.location.coverage}</p>
+                      <p>{site.coverage}</p>
                     </div>
                   </div>
 
@@ -159,7 +164,7 @@ export default function ContactPage() {
 
             {/* Functional Form Column */}
             <div {...reveal("right", 120)} className="lg:col-span-7">
-              <ContactForm />
+              <ContactForm whatsappUrl={site.whatsappUrl} />
             </div>
           </div>
         </div>

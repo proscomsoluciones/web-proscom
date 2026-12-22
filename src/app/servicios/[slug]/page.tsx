@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { servicesData } from "@/data/services";
-import { projectsData } from "@/data/projects";
 import { siteConfig } from "@/config/site";
+import { getContent, getSite, slugParams } from "@/lib/content";
+import { withoutBrand } from "@/lib/page-title";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
@@ -28,16 +28,14 @@ interface ServicePageProps {
 }
 
 export async function generateStaticParams() {
-  return servicesData.map((service) => ({
-    slug: service.slug,
-  }));
+  return slugParams((await getContent()).services);
 }
 
 export async function generateMetadata({
   params,
 }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = servicesData.find((s) => s.slug === slug);
+  const service = (await getContent()).services.find((x) => x.slug === slug);
 
   if (!service) {
     return {
@@ -46,7 +44,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: service.metaTitle,
+    title: withoutBrand(service.metaTitle),
     description: service.metaDescription,
     alternates: {
       canonical: `${siteConfig.url}/servicios/${service.slug}`,
@@ -64,18 +62,19 @@ export async function generateMetadata({
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const { slug } = await params;
-  const service = servicesData.find((s) => s.slug === slug);
+  const service = (await getContent()).services.find((x) => x.slug === slug);
 
   if (!service) {
     notFound();
   }
 
   // Find related projects
-  const relatedProjects = projectsData.filter((p) =>
+  const relatedProjects = (await getContent()).projects.filter((p) =>
     service.relatedProjectSlugs.includes(p.slug)
   );
 
-  const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+  const site = await getSite();
+  const whatsappUrl = `${site.whatsappUrl}?text=${encodeURIComponent(
     `Hola, vi su servicio de "${service.title}" en la web de Proscom y me gustaría conversar sobre cómo puede ayudar a mi negocio.`
   )}`;
 
@@ -285,13 +284,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {service.methodology.map((step) => (
+            {service.methodology.map((step, idx) => (
               <div
-                key={step.step}
+                key={step.title}
                 className="p-6 rounded-2xl bg-[#0A1E3B] border border-white/10"
               >
                 <div className="w-9 h-9 rounded-lg bg-[#1479D4]/20 text-[#19C6E6] flex items-center justify-center font-bold text-sm mb-4">
-                  0{step.step}
+                  0{idx + 1}
                 </div>
                 <h3 className="text-base font-bold text-white mb-2">
                   {step.title}
@@ -330,7 +329,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedProjects.map((project) => (
                 <div
-                  key={project.id}
+                  key={project.slug}
                   className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                 >
                   <div className="relative aspect-video w-full bg-[#071A35]">

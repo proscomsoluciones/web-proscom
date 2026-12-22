@@ -1,25 +1,19 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
+import { getContent, getSite } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
 import { reveal } from "@/components/motion/reveal";
 import { SmartPos } from "@/components/home/business/SmartPos";
 import { MessageCircle, ArrowRight, TrendingUp } from "lucide-react";
 
-const whatsappHref = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
-  "Hola, vi la página de Proscom y me gustaría conversar sobre mi negocio"
-)}`;
+export const BusinessHero = async () => {
+  const [{ home }, site] = await Promise.all([getContent(), getSite()]);
+  const { hero, stats } = home;
+  const whatsappHref = `${site.whatsappUrl}?text=${encodeURIComponent(
+    "Hola, vi la página de Proscom y me gustaría conversar sobre mi negocio"
+  )}`;
 
-// Cifras respaldadas por src/data/projects.ts y siteConfig
-const STATS = [
-  { value: "+15", label: "años de experiencia" },
-  { value: "+10", label: "sistemas funcionando hoy" },
-  { value: "+8", label: "rubros distintos" },
-  { value: "Todo Chile", label: "cobertura nacional" },
-];
-
-export const BusinessHero: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-white">
       {/* Fondo: retícula de puntos muy sutil y luz de marca */}
@@ -35,16 +29,16 @@ export const BusinessHero: React.FC = () => {
           <div className="lg:col-span-6 text-center lg:text-left">
             <p {...reveal("up")} className="inline-flex items-center gap-3 text-sm font-semibold text-[#1373C9]">
               <span className="hidden sm:block w-8 h-px bg-[#1373C9]" />
-              Soluciones digitales para negocios en Chile
+              {hero.eyebrow}
             </p>
 
             <h1
               {...reveal("up", 100)}
               className="mt-5 text-[2.5rem] sm:text-6xl lg:text-[3.3rem] xl:text-[4.1rem] font-extrabold tracking-[-0.03em] leading-[1.04] text-[#071A35]"
             >
-              Tu negocio ordenado,{" "}
+              {hero.title}{" "}
               <span className="relative inline-block whitespace-nowrap text-[#1373C9]">
-                vendiendo más
+                {hero.highlight}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 300 12"
@@ -57,9 +51,7 @@ export const BusinessHero: React.FC = () => {
             </h1>
 
             <p {...reveal("up", 200)} className="mt-7 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Creamos la página web, la tienda online y el sistema de ventas y
-              caja que tu negocio necesita. Tú nos cuentas cómo trabajas; de la
-              parte técnica nos encargamos nosotros.
+              {hero.text}
             </p>
 
             <div {...reveal("up", 300)} className="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
@@ -133,7 +125,7 @@ export const BusinessHero: React.FC = () => {
 
         {/* Cifras de respaldo */}
         <div {...reveal("up", 300)} className="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 border-t border-slate-200">
-          {STATS.map((stat, idx) => (
+          {stats.map((stat, idx) => (
             <div
               key={stat.label}
               className={`py-8 px-4 text-center lg:text-left ${idx % 2 === 1 ? "border-l border-slate-200" : ""} ${idx >= 2 ? "border-t lg:border-t-0 border-slate-200" : ""} ${idx === 2 ? "lg:border-l" : ""}`}

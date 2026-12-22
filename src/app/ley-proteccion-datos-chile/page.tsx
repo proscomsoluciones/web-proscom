@@ -26,9 +26,9 @@ const PAGE_URL = `${siteConfig.url}/ley-proteccion-datos-chile`;
 
 export const metadata: Metadata = {
   title:
-    "Ley 21.719 de Protección de Datos en Chile: prepara tus sistemas antes de diciembre 2026 | Proscom",
+    "Ley 21.719 de Protección de Datos en Chile: prepara tus sistemas antes de octubre 2027",
   description:
-    "La Ley 21.719 entra en vigencia el 1 de diciembre de 2026. Te explicamos qué cambia para tu empresa y cómo adaptamos tus sistemas y software en Valparaíso, Vitacura y todo Chile.",
+    "La Ley 21.719 entra en vigencia el 15 de octubre de 2027. Te explicamos qué cambia para tu empresa y cómo adaptamos tus sistemas y software en Valparaíso, Vitacura y todo Chile.",
   alternates: {
     canonical: PAGE_URL,
   },
@@ -75,7 +75,7 @@ const steps = [
   },
   {
     step: "04",
-    title: "Acompañamiento hasta diciembre de 2026",
+    title: "Acompañamiento hasta octubre de 2027",
     desc: "Te ayudamos a priorizar qué sistemas adecuar primero según riesgo, para llegar con margen a la fecha de entrada en vigencia.",
   },
 ];
@@ -84,7 +84,7 @@ const faqs = [
   {
     question: "¿Cuándo entra en vigencia la Ley 21.719 en Chile?",
     answer:
-      "La Ley 21.719 de Protección de Datos Personales comienza a regir el 1 de diciembre de 2026, tras un período de vacancia legal desde su publicación.",
+      "La Ley 21.719 de Protección de Datos Personales comienza a regir el 15 de octubre de 2027. La fecha original era el 1 de diciembre de 2026, pero la Ley 21.855, publicada el 23 de noviembre de 2026, la postergó.",
   },
   {
     question: "¿A qué empresas afecta la nueva ley de protección de datos?",
@@ -135,7 +135,7 @@ export default function DataProtectionLawPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
               <Badge variant="cyan" className="mb-4">
-                Cumplimiento Normativo · Entra en vigencia el 01-12-2026
+                Cumplimiento Normativo · Entra en vigencia el 15-10-2027
               </Badge>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
                 <SplitWords
@@ -144,7 +144,7 @@ export default function DataProtectionLawPage() {
                 />
               </h1>
               <p className="text-base sm:text-lg text-slate-300 mt-5 leading-relaxed max-w-2xl">
-                Desde el <strong className="text-white">1 de diciembre de 2026</strong> toda empresa
+                Desde el <strong className="text-white">15 de octubre de 2027</strong> toda empresa
                 que recolecte datos de clientes, pacientes o usuarios deberá cumplir nuevas
                 exigencias de consentimiento, seguridad y derechos de las personas. En Proscom
                 adecuamos el software que las hace realidad, con foco también en empresas de la{" "}
@@ -207,7 +207,7 @@ export default function DataProtectionLawPage() {
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <Badge variant="blue">Qué cambia para tu empresa</Badge>
             <h2 className="text-3xl font-extrabold text-[#071A35]">
-              Cuatro frentes que tus sistemas deben cubrir antes de diciembre de 2026
+              Cuatro frentes que tus sistemas deben cubrir antes de octubre de 2027
             </h2>
           </div>
 
@@ -236,7 +236,7 @@ export default function DataProtectionLawPage() {
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <Badge variant="cyan">Cómo te acompañamos</Badge>
             <h2 className="text-3xl font-extrabold text-white">
-              De tus sistemas actuales a sistemas listos para diciembre de 2026
+              De tus sistemas actuales a sistemas listos para octubre de 2027
             </h2>
             <p className="text-sm sm:text-base text-slate-300">
               Nuestro foco es técnico: convertir las exigencias de la ley en funcionalidades
@@ -305,10 +305,10 @@ export default function DataProtectionLawPage() {
                   <span>Plazo clave</span>
                 </div>
                 <p className="text-3xl font-extrabold text-[#071A35] mb-1">
-                  1 de diciembre, 2026
+                  15 de octubre, 2027
                 </p>
                 <p className="text-xs text-slate-500 mb-5">
-                  Fecha de entrada en vigencia de la Ley 21.719.
+                  Nueva fecha de entrada en vigencia de la Ley 21.719, postergada por la Ley 21.855.
                 </p>
                 <div className="flex items-center gap-2 text-sm font-bold text-[#071A35] mb-3">
                   <ClipboardCheck className="w-5 h-5 text-emerald-500" />
@@ -345,7 +345,7 @@ export default function DataProtectionLawPage() {
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mb-8">
             Te damos una mirada técnica honesta de qué tan preparados están tus sistemas para
-            diciembre de 2026, sin costo ni compromiso.
+            octubre de 2027, sin costo ni compromiso.
           </p>
           <Button
             href="/contacto"

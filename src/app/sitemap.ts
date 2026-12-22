@@ -1,12 +1,22 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { servicesData } from "@/data/services";
-import { solutionsData } from "@/data/solutions";
-import { projectsData } from "@/data/projects";
 import { learnTopics } from "@/data/learn";
+import { getContent } from "@/lib/content";
+import { blogPagePath, getArticles, getArticlesPage } from "@/lib/articles";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
+
+  const { services, solutions, projects } = await getContent();
+
+  // Artículos: si el panel no responde, el resto del sitemap se entrega igual.
+  // Va antes de cualquier new Date(), que corta la parte que Next puede preparar al compilar.
+  const articles = await getArticles().catch((err) => {
+    console.error("Sitemap sin artículos:", err);
+    return [];
+  });
+
+  const { totalPages } = await getArticlesPage(1).catch(() => ({ totalPages: 1 }));
 
   // Static core routes
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -61,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Dynamic services routes
-  const serviceRoutes: MetadataRoute.Sitemap = servicesData.map((service) => ({
+  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
     url: `${baseUrl}/servicios/${service.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
@@ -69,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic solutions routes
-  const solutionRoutes: MetadataRoute.Sitemap = solutionsData.map((sol) => ({
+  const solutionRoutes: MetadataRoute.Sitemap = solutions.map((sol) => ({
     url: `${baseUrl}/soluciones/${sol.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
@@ -77,9 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic projects routes (authorized only)
-  const projectRoutes: MetadataRoute.Sitemap = projectsData
-    .filter((p) => p.isAuthorized)
-    .map((proj) => ({
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((proj) => ({
       url: `${baseUrl}/proyectos/${proj.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -97,5 +105,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticRoutes, ...serviceRoutes, ...solutionRoutes, ...projectRoutes, ...learnRoutes];
+  // Blog
+  const blogRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/blog`, lastModified: articles[0]?.actualizado, changeFrequency: "weekly", priority: 0.8 },
+    ...Array.from({ length: totalPages - 1 }, (_, i) => ({
+      url: `${baseUrl}${blogPagePath(i + 2)}`,
+      lastModified: articles[0]?.actualizado,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    })),
+    ...articles.map((a) => ({
+      url: `${baseUrl}/blog/${a.slug}`,
+      lastModified: a.actualizado,
+      images: a.imagen ? [a.imagen.url.replace(/&/g, "&amp;")] : undefined,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+  ];
+
+  return [...staticRoutes, ...serviceRoutes, ...solutionRoutes, ...projectRoutes, ...learnRoutes, ...blogRoutes];
 }

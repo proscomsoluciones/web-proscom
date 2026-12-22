@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { AlertTriangle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad | Proscom",
+  title: "Política de Privacidad",
   description:
     "Política de Privacidad y tratamiento de datos personales de Proscom SpA (Borrador para revisión legal).",
   alternates: {

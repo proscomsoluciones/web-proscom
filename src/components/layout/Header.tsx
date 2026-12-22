@@ -5,10 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
+import type { Site } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
 import { Menu, X, ArrowRight, MessageSquare } from "lucide-react";
 
-export const Header: React.FC = () => {
+export const Header: React.FC<{ site: Site }> = ({ site }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -165,7 +166,7 @@ export const Header: React.FC = () => {
               Conversemos
             </Button>
             <Button
-              href={siteConfig.contact.whatsappUrl}
+              href={site.whatsappUrl}
               external
               variant="whatsapp"
               size="md"
@@ -174,7 +175,7 @@ export const Header: React.FC = () => {
               Contactar por WhatsApp
             </Button>
             <p className="text-center text-xs text-slate-500 mt-2">
-              {siteConfig.location.full} • {siteConfig.contact.phone}
+              {site.fullAddress} • {site.phone}
             </p>
           </div>
         </div>

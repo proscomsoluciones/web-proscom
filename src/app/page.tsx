@@ -1,4 +1,5 @@
 import React from "react";
+import { getSite } from "@/lib/content";
 import { BusinessHero } from "@/components/home/business/BusinessHero";
 import {
   TrustedBy,
@@ -7,12 +8,15 @@ import {
   Stories,
   Testimonials,
   AboutUs,
+  LatestArticles,
   HomeFaq,
   FinalCta,
 } from "@/components/home/business/BusinessSections";
 import { DataLawBanner } from "@/components/home/business/DataLawBanner";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const site = await getSite();
+
   return (
     <>
       {/* 1. Mensaje principal: resultados para el negocio */}
@@ -28,7 +32,7 @@ export default function HomePage() {
       <HowWeWork />
 
       {/* 4b. Banner Ley 21.719 de Protección de Datos */}
-      <DataLawBanner />
+      <DataLawBanner site={site} />
 
       {/* 5. Casos reales contados como antes / ahora */}
       <Stories />
@@ -38,6 +42,9 @@ export default function HomePage() {
 
       {/* 6. Quiénes somos */}
       <AboutUs />
+
+      {/* 6b. Últimos artículos del blog */}
+      <LatestArticles />
 
       {/* 7. Preguntas frecuentes en lenguaje simple */}
       <HomeFaq />

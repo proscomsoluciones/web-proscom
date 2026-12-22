@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, contactNeeds, ContactFormData, ContactFormInput } from "@/lib/validation";
-import { siteConfig } from "@/config/site";
 import { trackEvent } from "@/lib/track";
 import { Button } from "@/components/ui/Button";
 import { Send, CheckCircle2, AlertCircle, Loader2, Mail, User, Phone, Store, MessageCircle } from "lucide-react";
@@ -22,16 +21,16 @@ const now = () => Date.now();
 const labelClass = "block text-sm font-semibold text-[#071A35] mb-2";
 
 /** Mensaje de WhatsApp con lo que la persona alcanzó a escribir, para no perder el contacto */
-const whatsappFallback = (data: ContactFormData) => {
+const whatsappFallback = (whatsappUrl: string, data: ContactFormData) => {
   const lines = [
     `Hola, soy ${data.name}${data.company ? ` de ${data.company}` : ""}.`,
     `Me interesa: ${data.need}.`,
     data.message ? data.message : "",
   ].filter(Boolean);
-  return `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return `${whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
 };
 
-export const ContactForm: React.FC = () => {
+export const ContactForm: React.FC<{ whatsappUrl: string }> = ({ whatsappUrl }) => {
   const [serverState, setServerState] = useState<{
     status: "idle" | "loading" | "success" | "error";
     message: string;
@@ -87,14 +86,14 @@ export const ContactForm: React.FC = () => {
         setServerState({
           status: "error",
           message: result.message || "No pudimos enviar tu mensaje. Envíalo por WhatsApp con el botón de abajo.",
-          fallbackHref: whatsappFallback(data),
+          fallbackHref: whatsappFallback(whatsappUrl, data),
         });
       }
     } catch {
       setServerState({
         status: "error",
         message: "Hubo un problema de conexión. Envíanos tu mensaje por WhatsApp con el botón de abajo.",
-        fallbackHref: whatsappFallback(data),
+        fallbackHref: whatsappFallback(whatsappUrl, data),
       });
     }
   };

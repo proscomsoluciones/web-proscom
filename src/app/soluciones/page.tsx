@@ -1,7 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import Image from "next/image";
-import { solutionsData } from "@/data/solutions";
+import { getContent } from "@/lib/content";
 import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -11,7 +11,7 @@ import { reveal } from "@/components/motion/reveal";
 import { PageHeroFx } from "@/components/motion/PageHeroFx";
 import { SplitWords } from "@/components/motion/SplitWords";
 export const metadata: Metadata = {
-  title: "Sistemas listos para usar | Proscom",
+  title: "Sistemas listos para usar",
   description:
     "Sistemas listos para juntas de vecinos, asociaciones deportivas, colegios y empresas de reparto: Proscom Org, Tesorería Deportiva, Asistencia Escolar, Pitazo Final, RoutePay y QueBuenDato.",
   alternates: {
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SolutionsPage() {
+export default async function SolutionsPage() {
+  const { solutions } = await getContent();
   return (
     <div className="bg-white">
       {/* Hero Header */}
@@ -47,11 +48,11 @@ export default function SolutionsPage() {
       <section className="py-20 bg-[#F3F6FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-12">
-            {solutionsData.map((solution, index) => {
+            {solutions.map((solution, index) => {
               const isEven = index % 2 === 1;
               return (
                 <div
-                  key={solution.id}
+                  key={solution.slug}
                   {...reveal(isEven ? "right" : "left")}
                   data-spotlight="light"
                   className="relative bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-0"

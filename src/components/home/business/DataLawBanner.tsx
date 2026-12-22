@@ -2,12 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
+import type { Site } from "@/lib/content";
 import { reveal } from "@/components/motion/reveal";
 import { ShieldCheck, CircleCheck, MessageCircle, ArrowRight, CalendarClock } from "lucide-react";
 
-// La Ley 21.719 entra en vigencia el 1 de diciembre de 2026 (hora de Chile)
-const LAW_START = new Date("2026-12-01T00:00:00-03:00");
+// Entra en vigencia el 15 de octubre de 2027 (hora de Chile): la Ley 21.855 postergó la fecha original
+const LAW_START = new Date("2027-10-15T00:00:00-03:00");
 
 const POINTS = [
   "Revisamos qué datos de tus clientes guardas y dónde",
@@ -28,9 +28,9 @@ const useDaysLeft = () => {
 };
 
 /** Banner llamativo sobre la Ley 21.719 de Protección de Datos Personales */
-export const DataLawBanner: React.FC = () => {
+export const DataLawBanner: React.FC<{ site: Site }> = ({ site }) => {
   const days = useDaysLeft();
-  const whatsappHref = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+  const whatsappHref = `${site.whatsappUrl}?text=${encodeURIComponent(
     "Hola, quiero preparar mi negocio para la Ley 21.719 de Protección de Datos"
   )}`;
 
@@ -56,7 +56,7 @@ export const DataLawBanner: React.FC = () => {
             ¿Tu negocio está listo para la nueva ley de datos personales?
           </h2>
           <p {...reveal("up", 160)} className="mt-5 text-lg text-[#071A35]/85 leading-relaxed max-w-2xl">
-            Desde el <strong>1 de diciembre de 2026</strong>, todo negocio que guarde
+            Desde el <strong>15 de octubre de 2027</strong>, todo negocio que guarde
             datos de sus clientes (nombres, RUT, teléfonos o correos) debe cuidarlos
             con nuevas reglas. Te ayudamos a adaptar tu página web y tus sistemas,
             sin complicaciones.
@@ -76,7 +76,7 @@ export const DataLawBanner: React.FC = () => {
           <div className="rounded-[28px] bg-[#071A35] p-7 sm:p-8 text-white shadow-2xl shadow-amber-900/30">
             <p className="flex items-center gap-2 text-sm font-semibold text-yellow-300">
               <CalendarClock className="w-4 h-4" />
-              Entra en vigencia el 1 de diciembre de 2026
+              Entra en vigencia el 15 de octubre de 2027
             </p>
 
             <div className="mt-5 flex items-end gap-3" aria-live="polite">

@@ -3,8 +3,19 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Project } from "@/types";
+import type { Project } from "@/lib/content";
 import { Shield, ArrowRight } from "lucide-react";
+
+const CATEGORY_ORDER = [
+  "Sistema a medida",
+  "Sistemas de Gestión",
+  "Desarrollo web",
+  "Punto de Venta",
+  "Gestión Deportiva",
+  "Gestión Documental",
+  "Logística",
+  "Aplicación móvil",
+];
 
 interface ProjectsGalleryProps {
   projects: Project[];
@@ -13,17 +24,7 @@ interface ProjectsGalleryProps {
 export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({ projects }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
 
-  const categories = [
-    "Todos",
-    "Sistema a medida",
-    "Sistemas de Gestión",
-    "Desarrollo web",
-    "Punto de Venta",
-    "Gestión Deportiva",
-    "Gestión Documental",
-    "Logística",
-    "Aplicación móvil",
-  ];
+  const categories = ["Todos", ...CATEGORY_ORDER.filter((cat) => projects.some((p) => p.category === cat))];
 
   const filteredProjects =
     selectedCategory === "Todos"
@@ -54,7 +55,7 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({ projects }) =>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredProjects.map((project, idx) => (
           <div
-            key={`${selectedCategory}-${project.id}`}
+            key={`${selectedCategory}-${project.slug}`}
             data-tilt
             data-spotlight="light"
             style={{ animationDelay: `${idx * 70}ms` }}

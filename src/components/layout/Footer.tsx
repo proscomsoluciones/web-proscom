@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
+import type { Site } from "@/lib/content";
 import { CurrentYear } from "@/components/ui/CurrentYear";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 
@@ -12,7 +13,7 @@ const LEGAL_LINKS = [
   { name: "Aprende", href: "/aprende" },
 ];
 
-export const Footer: React.FC = () => {
+export const Footer: React.FC<{ site: Site }> = ({ site }) => {
   return (
     <footer className="bg-[#071A35] text-white pt-12 pb-24 sm:pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,7 +35,7 @@ export const Footer: React.FC = () => {
               Ayudamos a negocios de Chile a vender más, cobrar fácil y ordenar su día a día.
             </p>
             <a
-              href={siteConfig.contact.whatsappUrl}
+              href={site.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] hover:bg-[#20ba59] px-4 py-2.5 text-sm font-semibold text-white transition-colors"
@@ -65,21 +66,21 @@ export const Footer: React.FC = () => {
             <h3 className="text-sm font-semibold text-white mb-4">Contacto</h3>
             <ul className="space-y-3 text-sm text-slate-300">
               <li>
-                <a href={`tel:+${siteConfig.contact.phoneRaw}`} className="flex items-center gap-2.5 hover:text-white transition-colors">
+                <a href={`tel:+${site.phoneRaw}`} className="flex items-center gap-2.5 hover:text-white transition-colors">
                   <Phone className="w-4 h-4 text-[#19C6E6] shrink-0" />
-                  {siteConfig.contact.phone}
+                  {site.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${siteConfig.contact.email}`} className="flex items-center gap-2.5 hover:text-white transition-colors">
+                <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 hover:text-white transition-colors">
                   <Mail className="w-4 h-4 text-[#19C6E6] shrink-0" />
-                  {siteConfig.contact.email}
+                  {site.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#19C6E6] shrink-0 mt-0.5" />
                 <span>
-                  {siteConfig.location.address}, {siteConfig.location.city}
+                  {site.address}, {site.city}
                 </span>
               </li>
             </ul>

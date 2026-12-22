@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { methodologyData } from "@/data/methodology";
+import { getContent, getSite } from "@/lib/content";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -17,7 +17,7 @@ import { reveal } from "@/components/motion/reveal";
 import { PageHeroFx } from "@/components/motion/PageHeroFx";
 import { SplitWords } from "@/components/motion/SplitWords";
 export const metadata: Metadata = {
-  title: "Nosotros | Proscom: una empresa chilena que habla tu idioma",
+  title: "Nosotros: una empresa chilena que habla tu idioma",
   description:
     "Conoce Proscom: empresa chilena en Vitacura que ayuda a negocios y organizaciones a vender más y ordenarse. Más de 15 años de experiencia de su fundador.",
   alternates: {
@@ -25,7 +25,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [{ methodology }, site] = await Promise.all([getContent(), getSite()]);
+
   const principles = [
     {
       title: "Te decimos la verdad",
@@ -114,7 +116,7 @@ export default function AboutPage() {
                     <span>Oficina real</span>
                   </div>
                   <p className="text-xs text-slate-500">
-                    Estamos en Av. Presidente Kennedy, Vitacura. Atendemos en persona en Santiago y Valparaíso, y a distancia en todo Chile.
+                    Estamos en {site.address}, {site.city}. Atendemos en persona en Santiago y Valparaíso, y a distancia en todo Chile.
                   </p>
                 </div>
 
@@ -183,9 +185,9 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {methodologyData.map((stage, idx) => (
+            {methodology.map((stage, idx) => (
               <div
-                key={stage.step}
+                key={stage.title}
                 {...reveal("up", (idx % 3) * 110)}
                 data-tilt
                 data-spotlight
@@ -193,7 +195,7 @@ export default function AboutPage() {
               >
                 <div>
                   <div className="text-xs font-bold text-[#19C6E6] mb-2 uppercase tracking-wider">
-                    Paso 0{stage.step}
+                    Paso 0{idx + 1}
                   </div>
                   <h3 className="text-lg font-bold text-white mb-1">
                     {stage.title}

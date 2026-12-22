@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { getOrganizationSchema } from "@/lib/schema";
+import { getSite } from "@/lib/content";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Analytics } from "@vercel/analytics/next";
@@ -95,11 +96,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const site = await getSite();
+
   return (
     <html
       lang="es-CL"
@@ -127,7 +130,7 @@ export default function RootLayout({
         <ScrollProgress />
 
         {/* Global sticky header */}
-        <Header />
+        <Header site={site} />
 
         {/* Main content landmark */}
         <main id="main-content" className="flex-1 pt-[73px]">
@@ -135,13 +138,13 @@ export default function RootLayout({
         </main>
 
         {/* Global corporate footer */}
-        <Footer />
+        <Footer site={site} />
 
         {/* Motor global de animaciones (scroll reveal + spotlight) */}
         <MotionProvider />
 
         {/* Floating WhatsApp contact button */}
-        <WhatsAppButton />
+        <WhatsAppButton site={site} />
 
         {/* Vercel Analytics: visitas y páginas vistas */}
         <Analytics />
@@ -153,7 +156,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getOrganizationSchema()),
+            __html: JSON.stringify(getOrganizationSchema(site)),
           }}
         />
       </body>

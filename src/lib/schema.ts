@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
+import type { Site } from "@/lib/content";
 
-export function getOrganizationSchema() {
+export function getOrganizationSchema(site: Site) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -11,13 +12,13 @@ export function getOrganizationSchema() {
     logo: `${siteConfig.url}/brand/logotipo.png`,
     image: `${siteConfig.url}/images/hero/header-hero.png`,
     description: siteConfig.description,
-    telephone: siteConfig.contact.phone,
-    email: siteConfig.contact.email,
+    telephone: site.phone,
+    email: site.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: siteConfig.location.address,
-      addressLocality: siteConfig.location.city,
-      addressRegion: siteConfig.location.region,
+      streetAddress: site.address,
+      addressLocality: site.city,
+      addressRegion: site.region,
       addressCountry: "CL",
     },
     geo: {
@@ -40,7 +41,7 @@ export function getOrganizationSchema() {
       },
     ],
     priceRange: "$$",
-    sameAs: [siteConfig.social.linkedin, siteConfig.social.instagram],
+    sameAs: [site.linkedin, site.instagram].filter(Boolean),
     knowsAbout: [
       "Páginas web para negocios",
       "Tiendas online",

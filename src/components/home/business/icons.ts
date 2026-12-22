@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-// Íconos que usan los textos de src/data/home.ts (referenciados por nombre)
+// Íconos que usan los textos de la portada (referenciados por nombre)
 export const homeIcons: Record<string, LucideIcon> = {
   ShoppingBag,
   ClipboardCheck,

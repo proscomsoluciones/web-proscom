@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { siteConfig } from "@/config/site";
+import type { Site } from "@/lib/content";
 import { MessageCircle, X } from "lucide-react";
 
-export const WhatsAppButton: React.FC = () => {
+export const WhatsAppButton: React.FC<{ site: Site }> = ({ site }) => {
   const [showTooltip, setShowTooltip] = useState(false);
 
   const encodedMessage = encodeURIComponent(
-    siteConfig.contact.whatsappDefaultMessage
+    site.whatsappMessage
   );
-  const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodedMessage}`;
+  const whatsappUrl = `${site.whatsappUrl}?text=${encodedMessage}`;
 
   return (
     <aside
@@ -56,7 +56,7 @@ export const WhatsAppButton: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         onMouseEnter={() => setShowTooltip(true)}
-        aria-label="Conversar por WhatsApp con Proscom (+56 9 7561 0245)"
+        aria-label={`Conversar por WhatsApp con Proscom (${site.phone})`}
         className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl shadow-[#25D366]/30 hover:shadow-2xl hover:shadow-[#25D366]/50 hover:scale-105 active:scale-95 transition-all duration-200 focus-visible:outline-4 focus-visible:outline-[#25D366]"
       >
         <span className="sr-only">Contactar por WhatsApp a Proscom</span>

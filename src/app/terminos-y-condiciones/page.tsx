@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { AlertTriangle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Términos y Condiciones | Proscom",
+  title: "Términos y Condiciones",
   description:
     "Términos y Condiciones de uso del sitio web y contratación de servicios de Proscom SpA (Borrador para revisión legal).",
   alternates: {

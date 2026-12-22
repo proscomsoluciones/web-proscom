@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
-import { homeStories } from "@/data/home";
+import type { Story } from "@/lib/content";
 import {
   ArrowRight,
   MessageCircle,
@@ -23,10 +22,10 @@ import {
 const SECTOR_ICONS: Record<string, LucideIcon> = { Flame, Trophy, GraduationCap, FileSignature, Globe, Smartphone };
 
 /** Vitrina de casos reales: el visitante elige un rubro y ve el antes y el después */
-export const StoriesShowcase: React.FC = () => {
+export const StoriesShowcase: React.FC<{ stories: Story[]; whatsappUrl: string }> = ({ stories, whatsappUrl }) => {
   const [active, setActive] = useState(0);
-  const story = homeStories[active];
-  const whatsappHref = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+  const story = stories[active];
+  const whatsappHref = `${whatsappUrl}?text=${encodeURIComponent(
     `Hola, vi el caso "${story.title}" en la página de Proscom y me gustaría algo así para mi negocio`
   )}`;
 
@@ -38,8 +37,8 @@ export const StoriesShowcase: React.FC = () => {
         aria-label="Casos por rubro"
         className="flex gap-2 sm:gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center sm:overflow-visible [scrollbar-width:none]"
       >
-        {homeStories.map((item, idx) => {
-          const Icon = SECTOR_ICONS[item.icon];
+        {stories.map((item, idx) => {
+          const Icon = SECTOR_ICONS[item.icon] ?? Globe;
           const selected = idx === active;
           return (
             <button

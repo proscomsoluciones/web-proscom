@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { servicesData } from "@/data/services";
+import { getContent } from "@/lib/content";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -30,7 +30,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { services } = await getContent();
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case "Code2":
@@ -80,9 +81,9 @@ export default function ServicesPage() {
       <section className="py-20 bg-[#F3F6FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {servicesData.map((service, idx) => (
+            {services.map((service, idx) => (
               <div
-                key={service.id}
+                key={service.slug}
                 {...reveal("up", (idx % 3) * 110)}
                 data-tilt
                 data-spotlight="light"

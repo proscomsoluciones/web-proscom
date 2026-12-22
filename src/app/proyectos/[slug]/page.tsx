@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { projectsData } from "@/data/projects";
 import { siteConfig } from "@/config/site";
+import { getContent, getSite, slugParams } from "@/lib/content";
+import { withoutBrand } from "@/lib/page-title";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -24,25 +25,21 @@ interface ProjectPageProps {
 }
 
 export async function generateStaticParams() {
-  return projectsData
-    .filter((p) => p.isAuthorized)
-    .map((p) => ({
-      slug: p.slug,
-    }));
+  return slugParams((await getContent()).projects);
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = projectsData.find((p) => p.slug === slug && p.isAuthorized);
+  const project = (await getContent()).projects.find((x) => x.slug === slug);
 
   if (!project) {
     return { title: "Proyecto no encontrado" };
   }
 
   return {
-    title: project.metaTitle,
+    title: withoutBrand(project.metaTitle),
     description: project.metaDescription,
     alternates: {
       canonical: `${siteConfig.url}/proyectos/${project.slug}`,
@@ -68,13 +65,14 @@ export async function generateMetadata({
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = projectsData.find((p) => p.slug === slug && p.isAuthorized);
+  const project = (await getContent()).projects.find((x) => x.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+  const site = await getSite();
+  const whatsappUrl = `${site.whatsappUrl}?text=${encodeURIComponent(
     `Hola, vi el caso "${project.name}" en la web de Proscom y me gustaría algo así para mi negocio.`
   )}`;
 

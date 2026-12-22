@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, ChevronDown, ChevronRight, Clapperboard, Download, Layers, Wand2 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { getSite } from "@/lib/content";
 import { getBreadcrumbSchema, getFaqSchema } from "@/lib/schema";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -137,7 +138,7 @@ const capcut = [
   "Exporta en 1080p a 30 fps.",
 ];
 
-export default function FrameMakerPage() {
+export default async function FrameMakerPage() {
   return (
     <div className="bg-white">
       <section className="bg-[#071A35] text-white py-14 lg:py-20 border-b border-white/10 relative overflow-hidden">
@@ -273,7 +274,7 @@ export default function FrameMakerPage() {
             <Button href="/contacto" variant="primary" size="lg" icon={<ArrowRight className="w-4 h-4" />}>
               Cotiza tu proyecto
             </Button>
-            <Button href={siteConfig.contact.whatsappUrl} external variant="whatsapp" size="lg">
+            <Button href={(await getSite()).whatsappUrl} external variant="whatsapp" size="lg">
               Escríbenos por WhatsApp
             </Button>
           </div>

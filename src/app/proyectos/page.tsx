@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import { projectsData } from "@/data/projects";
+import { getContent } from "@/lib/content";
 import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -11,7 +11,7 @@ import { reveal } from "@/components/motion/reveal";
 import { PageHeroFx } from "@/components/motion/PageHeroFx";
 import { SplitWords } from "@/components/motion/SplitWords";
 export const metadata: Metadata = {
-  title: "Casos de éxito | Proscom",
+  title: "Casos de éxito",
   description:
     "Negocios y organizaciones de Chile que ya trabajan con Proscom: distribuidoras, colegios, asociaciones deportivas, gestorías y más.",
   alternates: {
@@ -19,9 +19,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProjectsPage() {
-  // Only display authorized projects
-  const authorizedProjects = projectsData.filter((p) => p.isAuthorized);
+export default async function ProjectsPage() {
+  const { projects } = await getContent();
 
   return (
     <div className="bg-white">
@@ -49,7 +48,7 @@ export default function ProjectsPage() {
       {/* Projects Gallery */}
       <section className="py-20 bg-[#F3F6FA]">
         <div {...reveal("up")} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ProjectsGallery projects={authorizedProjects} />
+          <ProjectsGallery projects={projects} />
         </div>
       </section>
 

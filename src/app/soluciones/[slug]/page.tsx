@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { solutionsData } from "@/data/solutions";
 import { siteConfig } from "@/config/site";
+import { getContent, getSite, slugParams } from "@/lib/content";
+import { withoutBrand } from "@/lib/page-title";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
@@ -26,23 +27,21 @@ interface SolutionPageProps {
 }
 
 export async function generateStaticParams() {
-  return solutionsData.map((sol) => ({
-    slug: sol.slug,
-  }));
+  return slugParams((await getContent()).solutions);
 }
 
 export async function generateMetadata({
   params,
 }: SolutionPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const solution = solutionsData.find((s) => s.slug === slug);
+  const solution = (await getContent()).solutions.find((x) => x.slug === slug);
 
   if (!solution) {
     return { title: "Sistema no encontrado" };
   }
 
   return {
-    title: solution.metaTitle,
+    title: withoutBrand(solution.metaTitle),
     description: solution.metaDescription,
     alternates: {
       canonical: `${siteConfig.url}/soluciones/${solution.slug}`,
@@ -68,13 +67,14 @@ export async function generateMetadata({
 
 export default async function SolutionDetailPage({ params }: SolutionPageProps) {
   const { slug } = await params;
-  const solution = solutionsData.find((s) => s.slug === slug);
+  const solution = (await getContent()).solutions.find((x) => x.slug === slug);
 
   if (!solution) {
     notFound();
   }
 
-  const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+  const site = await getSite();
+  const whatsappUrl = `${site.whatsappUrl}?text=${encodeURIComponent(
     `Hola, me interesa el sistema "${solution.name}" de Proscom y me gustaría ver una demostración.`
   )}`;
 

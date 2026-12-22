@@ -1,11 +1,18 @@
 import type { NextConfig } from "next";
 
+// Las fotos se guardan en el panel
+const panelUrl = process.env.PANEL_URL;
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [],
+    remotePatterns: panelUrl ? [new URL("/storage/**", panelUrl)] : [],
+    // Cada foto nueva tiene un nombre distinto: se puede guardar por un mes, aunque el panel se caiga
+    minimumCacheTTL: 2_678_400,
+    // El panel local está en localhost; en producción se mantiene bloqueado
+    dangerouslyAllowLocalIP: panelUrl?.startsWith("http://localhost:") ?? false,
   },
   async headers() {
     return [
