@@ -35,7 +35,8 @@ export const Header: React.FC<{ site: Site }> = ({ site }) => {
   }, [mobileMenuOpen]);
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
+    // Al renovar la portada, Vercel la prepara como "/index"
+    if (href === "/") return pathname === "/" || pathname === "/index";
     return pathname.startsWith(href);
   };
 
